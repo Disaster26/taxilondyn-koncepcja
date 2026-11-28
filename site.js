@@ -5,14 +5,11 @@ function zamknij(){m.classList.remove('otw');b.setAttribute('aria-expanded','fal
 b.addEventListener('click',function(){var o=!m.classList.contains('otw');m.classList.toggle('otw',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Zamknij menu':'Otwórz menu');document.body.style.overflow=o?'hidden':''});
 $$('a',m).forEach(function(a){a.addEventListener('click',zamknij)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')zamknij()});
-var linki=$$('a[href^="#"]',m);
-if('IntersectionObserver' in window){
- var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){linki.forEach(function(a){a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+x.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
- ['hero','lotniska','odbior','auta','zwiedzanie','rezerwacja'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
- var mob=$('#mob');
- new IntersectionObserver(function(en){mob.classList.toggle('widac',!en[0].isIntersecting)},{threshold:0}).observe($('.hero-in'));
-}
-$('#rok').textContent=new Date().getFullYear();
+var mob=$('#mob'),cel=$('.hero-in')||$('.glowa-in');
+if(mob&&cel&&'IntersectionObserver' in window){
+ new IntersectionObserver(function(en){mob.classList.toggle('widac',!en[0].isIntersecting)},{threshold:0}).observe(cel);
+}else if(mob){mob.classList.add('widac')}
+$$('.rok').forEach(function(r){r.textContent=new Date().getFullYear()});
 $$('[data-kar]').forEach(function(k){
  var tor=$('.kar-tor',k),fig=$$('figure',tor),lic=$('.licznik',k),i=0;
  function pokaz(){var w=tor.clientWidth||1;i=Math.round(tor.scrollLeft/w);lic.textContent=(i+1)+' / '+fig.length}
@@ -27,5 +24,5 @@ $$('[data-kar]').forEach(function(k){
  function stop(e){if(!ciag)return;ciag=false;tor.classList.remove('ciag');var w=tor.clientWidth,dx=e.clientX-x0,n=Math.round(s0/w)+(dx<-40?1:dx>40?-1:0);idz(Math.max(0,Math.min(fig.length-1,n)))}
  tor.addEventListener('pointerup',stop);tor.addEventListener('pointercancel',stop);
 });
-$('#formularz').addEventListener('submit',function(e){e.preventDefault();$('#info-form').textContent='To podgląd strony. Po wdrożeniu formularz wyśle rezerwację na info@taxilondyn.com.'});
+$$('[data-form]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();$('.info-form',f).textContent='To podgląd strony. Po wdrożeniu formularz wyśle wiadomość na adres e-mail Taxi Londyn.'})});
 })();
