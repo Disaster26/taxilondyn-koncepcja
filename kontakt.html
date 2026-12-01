@@ -163,6 +163,7 @@ p{margin:0 0 1em}
 .uslugi a{color:var(--czern);font-weight:600}
 /* pas "zadzwoń i jedziemy" */
 /* rezerwacja / kontakt */
+.kontakt-forma{max-width:760px;margin-inline:auto}
 .rez-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
 .form{background:#fff;padding:34px 32px;border-radius:4px;border:1px solid var(--linia)}
 .form h3{font-size:24px;margin-bottom:6px}
@@ -481,16 +482,16 @@ p{margin:0 0 1em}
  .droga a{font-size:11.5px;padding:4px 5px}
 }
 /* pogoda w Londynie (nagłówek) */
-.pogoda{display:flex;align-items:center;gap:8px;height:50px;padding:0 14px 0 10px;border-radius:999px;background:var(--granat);color:#fff;white-space:nowrap;visibility:hidden;opacity:0;transition:opacity .3s}
+.pogoda{display:flex;align-items:center;gap:8px;height:50px;padding:0 14px 0 10px;border-radius:999px;background:var(--tlo2);color:var(--czern);white-space:nowrap;visibility:hidden;opacity:0;transition:opacity .3s}
 .pogoda.jest{visibility:visible;opacity:1}
 .pg-ik{display:grid;place-items:center;width:30px;height:30px}
 .pg-ik svg{width:30px;height:30px;display:block}
 .pg-t{display:flex;flex-direction:column;line-height:1.1}
-.pg-t small{font-size:12px;font-weight:600;color:#D5DEE9}
+.pg-t small{font-size:12px;font-weight:600;color:var(--szary)}
 .pg-t b{font-family:Montserrat,Mont-fb,Arial,sans-serif;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
 @media (max-width:1200px) and (min-width:761px){.pogoda{padding:0 12px 0 8px}.pg-t small{display:none}}
-@media (max-width:760px){.pogoda{height:42px;padding:0 10px 0 6px;gap:4px}.pg-ik,.pg-ik svg{width:26px;height:26px}.pg-t small{display:none}.pg-t b{font-size:16px}}
-@media (max-width:370px){.pogoda{padding:0 8px 0 4px}}
+@media (max-width:760px){.pogoda{height:46px;padding:0 10px 0 6px;gap:4px;background:none}.pg-ik,.pg-ik svg{width:26px;height:26px}.pg-t small{display:none}.pg-t b{font-size:16px}}
+@media (max-width:370px){.pogoda{padding:0 4px 0 0}}
 
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TaxiService", "@id": "https://taxilondyn.com/#firma", "name": "Taxi Londyn", "description": "Polska taksówka w Londynie: transfery na lotniska Heathrow, Gatwick, London City, Stansted, Luton i Southend, zwiedzanie Londynu, przejazdy na uroczystości.", "url": "https://taxilondyn.com/", "telephone": "+44 7866 366 366", "email": "info@taxilondyn.com", "areaServed": {"@type": "City", "name": "London"}, "availableLanguage": ["pl", "en"], "provider": {"@type": "Organization", "name": "Taxi Londyn", "url": "https://taxilondyn.com/", "foundingDate": "2009"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://taxilondyn.com/"}, {"@type": "ListItem", "position": 2, "name": "Kontakt", "item": "https://taxilondyn.com/kontakt.html"}]}]</script>
@@ -523,8 +524,7 @@ p{margin:0 0 1em}
 <section class="glowa"><div class="wrap glowa-in"><div><p class="okruchy"><a href="index.html">Strona główna</a> / Kontakt</p><h1>Kontakt z Taxi Londyn</h1><p class="lead">Najszybciej telefonicznie albo przez WhatsApp. Działamy w Londynie i okolicach, wozimy na wszystkie sześć lotnisk.</p><div class="akcje"><a class="pill pill-tel" href="tel:+447866366366"><span class="kolo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.2 2.5h2.6l1.3 4-1.9 1.4a10 10 0 0 0 4.9 4.9l1.4-1.9 4 1.3v2.6c0 1-.8 1.7-1.7 1.7A14.2 14.2 0 0 1 3.5 4.2c0-1 .7-1.7 1.7-1.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span class="pill-t"><small>Zadzwoń teraz</small><b>+44 7866 366 366</b></span></a><a class="pill pill-wa" href="https://wa.me/447866366366" rel="noopener"><span class="kolo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6a7.4 7.4 0 0 0-6.4 11.1L2.6 17.4l3.8-1a7.4 7.4 0 1 0 3.6-13.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.4 7.2c.2-.5.5-.5.8-.5l.6.1 1 1.6-.6.9a5 5 0 0 0 1.7 1.7l.9-.6 1.6 1v.6c0 .4-.5.9-1 1-1.6.3-5.7-2.7-5-5.8z" fill="currentColor"/></svg></span><span class="pill-t"><small>Napisz lub zadzwoń, także z Polski</small><b>WhatsApp</b></span></a><p class="akcje-pod">WhatsApp otwiera rozmowę od razu w aplikacji: wiadomość albo połączenie, także z Polski.</p></div></div></div></section>
 <section class="sek sek-szara">
  <div class="wrap">
-  <div class="rez-grid">
-   <div class="dane"><h3>Taxi Londyn</h3><p class="dane-pod">Najszybciej zarezerwujesz telefonicznie albo na WhatsApp.</p><div class="dane-pille"><a class="pill pill-tel" href="tel:+447866366366"><span class="kolo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.2 2.5h2.6l1.3 4-1.9 1.4a10 10 0 0 0 4.9 4.9l1.4-1.9 4 1.3v2.6c0 1-.8 1.7-1.7 1.7A14.2 14.2 0 0 1 3.5 4.2c0-1 .7-1.7 1.7-1.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span class="pill-t"><small>Zadzwoń teraz</small><b>+44 7866 366 366</b></span></a><a class="pill pill-wa" href="https://wa.me/447866366366" rel="noopener"><span class="kolo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6a7.4 7.4 0 0 0-6.4 11.1L2.6 17.4l3.8-1a7.4 7.4 0 1 0 3.6-13.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.4 7.2c.2-.5.5-.5.8-.5l.6.1 1 1.6-.6.9a5 5 0 0 0 1.7 1.7l.9-.6 1.6 1v.6c0 .4-.5.9-1 1-1.6.3-5.7-2.7-5-5.8z" fill="currentColor"/></svg></span><span class="pill-t"><small>Napisz lub zadzwoń, także z Polski</small><b>WhatsApp</b></span></a></div><p class="dane-inne"><a href="sms:+447866366366">Wyślij SMS z rezerwacją</a><a href="mailto:info@taxilondyn.com">info@taxilondyn.com</a></p><ol class="kroki"><li>Podajesz trasę, termin i liczbę osób, przy odbiorze z lotniska także numer lotu.</li><li>Ustalamy cenę z góry i potwierdzamy rezerwację.</li><li>Kierowca czeka pod wskazanym adresem. Przy odbiorze z lotniska możliwe jest też oczekiwanie w hali przylotów - opcja dodatkowo płatna.</li></ol><p class="male">Polska taksówka w Londynie od 2009 roku. Rozmawiamy po polsku.</p></div>
+  <div class="kontakt-forma">
    <form class="form" data-form novalidate>
     <h3>Napisz do nas</h3>
     <p class="pod">Pytanie o przejazd, cenę albo zmianę rezerwacji. Odpowiemy po polsku.</p>

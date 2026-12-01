@@ -30,7 +30,7 @@ $$('[data-form]').forEach(function(f){f.addEventListener('submit',function(e){e.
 (function(){
  var el=$('#pogoda');if(!el||!window.fetch)return;
  var K='tl-pogoda',D=20*60*1000;
- var S='stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+ var S='stroke="#111214" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
  var Z='#FFB000',C='#DDE1E6';
  var SL='<circle cx="16" cy="16" r="6" fill="'+Z+'" '+S+'/><path d="M16 3.5v3M16 25.5v3M3.5 16h3M25.5 16h3M7.2 7.2l2.1 2.1M22.7 22.7l2.1 2.1M7.2 24.8l2.1-2.1M22.7 9.3l2.1-2.1" '+S+'/>';
  var KS='<path d="M20.5 6.5a10 10 0 1 0 5 15.5 8 8 0 0 1-5-15.5z" fill="#FFE08A" '+S+'/>';
@@ -41,9 +41,9 @@ $$('[data-form]').forEach(function(f){f.addEventListener('submit',function(e){e.
   przejasnienia:MS+'<path d="M11.5 27h13a4.6 4.6 0 0 0 .5-9.2 6.4 6.4 0 0 0-12.3 1.5A3.9 3.9 0 0 0 11.5 27z" fill="'+C+'" '+S+'/>',
   chmury:CH,
   mgla:'<path d="M5 12h22M7 17h18M5 22h22M9 27h14" '+S+'/>',
-  deszcz:'<path d="M9.5 20h14a5 5 0 0 0 .6-10 7 7 0 0 0-13.4 1.6A4.2 4.2 0 0 0 9.5 20z" fill="'+C+'" '+S+'/><path d="M11 23.5l-1.5 4M16.5 23.5l-1.5 4M22 23.5l-1.5 4" stroke="#8EC5FF" stroke-width="1.8" stroke-linecap="round"/>',
-  snieg:'<path d="M9.5 20h14a5 5 0 0 0 .6-10 7 7 0 0 0-13.4 1.6A4.2 4.2 0 0 0 9.5 20z" fill="'+C+'" '+S+'/><circle cx="11" cy="25" r="1.4" fill="currentColor"/><circle cx="16.5" cy="27" r="1.4" fill="currentColor"/><circle cx="22" cy="25" r="1.4" fill="currentColor"/>',
-  burza:'<path d="M9.5 20h14a5 5 0 0 0 .6-10 7 7 0 0 0-13.4 1.6A4.2 4.2 0 0 0 9.5 20z" fill="'+C+'" '+S+'/><path d="M17 21l-3 5h4l-2 4.5" fill="none" stroke="#FFB000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+  deszcz:'<path d="M9.5 20h14a5 5 0 0 0 .6-10 7 7 0 0 0-13.4 1.6A4.2 4.2 0 0 0 9.5 20z" fill="'+C+'" '+S+'/><path d="M11 23.5l-1.5 4M16.5 23.5l-1.5 4M22 23.5l-1.5 4" stroke="#2F6FDB" stroke-width="1.8" stroke-linecap="round"/>',
+  snieg:'<path d="M9.5 20h14a5 5 0 0 0 .6-10 7 7 0 0 0-13.4 1.6A4.2 4.2 0 0 0 9.5 20z" fill="'+C+'" '+S+'/><circle cx="11" cy="25" r="1.4" fill="#111214"/><circle cx="16.5" cy="27" r="1.4" fill="#111214"/><circle cx="22" cy="25" r="1.4" fill="#111214"/>',
+  burza:'<path d="M9.5 20h14a5 5 0 0 0 .6-10 7 7 0 0 0-13.4 1.6A4.2 4.2 0 0 0 9.5 20z" fill="'+C+'" '+S+'/><path d="M17 21l-3 5h4l-2 4.5" fill="none" stroke="#111214" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
  };
  var OP={slonce:'słonecznie',ksiezyc:'bezchmurnie',przejasnienia:'przejaśnienia',chmury:'pochmurno',mgla:'mgła',deszcz:'deszcz',snieg:'śnieg',burza:'burza'};
  function zKodu(k,dzien){ // kody pogody WMO
