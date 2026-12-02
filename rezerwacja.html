@@ -179,6 +179,11 @@ p{margin:0 0 1em}
 .zgoda input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--czern)}
 .zgoda a{color:var(--czern)}
 .info-form{margin:14px 0 0;font-size:14.5px;color:var(--czern);min-height:1.4em}
+.info-form.blad{color:#B3261E;font-weight:600}
+.info-form.ok{padding:14px 16px;background:var(--granat-j);border-left:5px solid var(--granat);border-radius:4px;font-size:15.5px;font-weight:600}
+.pole [aria-invalid=true],.zgoda input[aria-invalid=true]{border-color:#B3261E;outline:2px solid #B3261E;outline-offset:1px}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form button[disabled]{opacity:.6;cursor:wait}
 .inne{margin-top:56px;padding-top:40px;border-top:1px solid var(--linia)}
 .inne h2{font-size:26px;margin-bottom:20px}
 .kody{display:flex;flex-wrap:wrap;gap:10px}
@@ -192,6 +197,7 @@ p{margin:0 0 1em}
 .dok p,.dok li{color:#2A2D31}
 .dok ol,.dok ul{padding-left:1.3em}
 .dok li{margin:.4em 0}
+.dok li ul{margin:.3em 0 .2em;list-style:disc}
 .ramka{background:#EDF1F6;border-left:4px solid var(--granat);padding:14px 18px;margin:0 0 24px;font-size:15.5px}
 /* stopka */
 .stopka{background:var(--tlo2);color:#3A3E44;font-size:15px}
@@ -490,8 +496,8 @@ p{margin:0 0 1em}
 .pg-t small{font-size:12px;font-weight:600;color:var(--szary)}
 .pg-t b{font-family:Montserrat,Mont-fb,Arial,sans-serif;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
 @media (max-width:1200px) and (min-width:761px){.pogoda{padding:0 12px 0 8px}.pg-t small{display:none}}
-@media (max-width:760px){.pogoda{height:46px;padding:0 10px 0 6px;gap:4px;background:none}.pg-ik,.pg-ik svg{width:26px;height:26px}.pg-t small{display:none}.pg-t b{font-size:16px}}
-@media (max-width:370px){.pogoda{padding:0 4px 0 0}}
+@media (max-width:760px){.pogoda{height:40px;padding:0 10px 0 5px;gap:3px;background:#E4E7EB;border:1px solid #C4C9D0;box-shadow:0 1px 3px rgba(17,18,20,.14)}.pg-ik,.pg-ik svg{width:26px;height:26px}.pg-t small{display:none}.pg-t b{font-size:16px}}
+@media (max-width:370px){.pogoda{padding:0 7px 0 2px}.pg-ik,.pg-ik svg{width:22px;height:22px}.pg-t b{font-size:15px}}
 
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TaxiService", "@id": "https://taxilondyn.com/#firma", "name": "Taxi Londyn", "description": "Polska taksówka w Londynie: transfery na lotniska Heathrow, Gatwick, London City, Stansted, Luton i Southend, zwiedzanie Londynu, przejazdy na uroczystości.", "url": "https://taxilondyn.com/", "telephone": "+44 7866 366 366", "email": "info@taxilondyn.com", "areaServed": {"@type": "City", "name": "London"}, "availableLanguage": ["pl", "en"], "provider": {"@type": "Organization", "name": "Taxi Londyn", "url": "https://taxilondyn.com/", "foundingDate": "2009"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://taxilondyn.com/"}, {"@type": "ListItem", "position": 2, "name": "Rezerwacja", "item": "https://taxilondyn.com/rezerwacja.html"}]}]</script>
@@ -550,6 +556,8 @@ p{margin:0 0 1em}
     </div>
     <label class="pole"><span>Uwagi (np. liczba walizek, fotelik dla dziecka, wiek dziecka)</span><textarea name="uwagi"></textarea></label>
     <label class="zgoda"><input type="checkbox" name="zgoda"><span>Zgadzam się na przetwarzanie moich danych w celu obsługi rezerwacji. Szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>.</span></label>
+    <p class="hp" aria-hidden="true"><label>Strona www<input name="strona_www" tabindex="-1" autocomplete="off"></label></p>
+    <input type="hidden" name="typ" value="rezerwacja">
     <button class="btn" type="submit">Wyślij rezerwację</button>
     <p class="info-form" role="status"></p>
    </form>
@@ -564,16 +572,18 @@ p{margin:0 0 1em}
     <li><b>Podajesz trasę i termin:</b> skąd, dokąd, data, godzina, liczba osób i walizek, a przy odbiorze z lotniska numer lotu.</li>
     <li><b>Ustalamy cenę z góry,</b> od miejsca odbioru do celu podróży.</li>
     <li><b>Potwierdzamy rezerwację</b> e-mailem, SMS-em, na WhatsApp lub telefonicznie. Dopiero potwierdzona rezerwacja jest przyjęta.</li>
-    <li><b>Zmiany rezerwacji</b> zgłaszasz tą samą drogą, którą rezerwacja została potwierdzona.</li>
+    <li><b>Zmiany rezerwacji</b> zgłaszasz i potwierdzasz tą samą drogą, którą złożono zamówienie.</li>
+    <li><b>Fotelik dla dziecka albo zwierzę?</b> Zgłoś to przy rezerwacji, w polu uwag.</li>
    </ul>
   </div>
   <div class="tekst">
    <h2>Warto wiedzieć</h2>
    <ul class="lista">
-    <li><b>Odbiór spod adresu:</b> kierowca czeka do 15 minut od umówionej godziny.</li>
-    <li><b>Odbiór z lotniska:</b> kierowca czeka do 60 minut po wylądowaniu bez opłaty za oczekiwanie.</li>
+    <li><b>Odbiór spod adresu:</b> kierowca czeka bezpłatnie do 5 minut od umówionej godziny, potem za każde rozpoczęte 15 minut £5 (saloon/estate) lub £10 (MPV).</li>
+    <li><b>Odbiór z lotniska:</b> kierowca czeka bezpłatnie do 60 minut od faktycznego wylądowania samolotu.</li>
+    <li><b>Rezygnacja:</b> wyłącznie telefonicznie lub SMS-em pod numerem biura <a href="tel:+447866366366">+44 7866 366 366</a>.</li>
     <li><b>Opóźniony lot lub spóźnienie na samolot:</b> od razu daj znać biuru, dopasujemy odbiór.</li>
-    <li>Szczegóły, w tym opłaty za dłuższe oczekiwanie, w <a href="regulamin.html">regulaminie</a>.</li>
+    <li>Szczegóły, w tym opłaty parkingowe i zasady zwrotów, w <a href="regulamin.html">regulaminie</a>.</li>
    </ul>
   </div>
  </div>

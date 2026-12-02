@@ -181,6 +181,11 @@ p{margin:0 0 1em}
 .zgoda input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--czern)}
 .zgoda a{color:var(--czern)}
 .info-form{margin:14px 0 0;font-size:14.5px;color:var(--czern);min-height:1.4em}
+.info-form.blad{color:#B3261E;font-weight:600}
+.info-form.ok{padding:14px 16px;background:var(--granat-j);border-left:5px solid var(--granat);border-radius:4px;font-size:15.5px;font-weight:600}
+.pole [aria-invalid=true],.zgoda input[aria-invalid=true]{border-color:#B3261E;outline:2px solid #B3261E;outline-offset:1px}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form button[disabled]{opacity:.6;cursor:wait}
 .inne{margin-top:56px;padding-top:40px;border-top:1px solid var(--linia)}
 .inne h2{font-size:26px;margin-bottom:20px}
 .kody{display:flex;flex-wrap:wrap;gap:10px}
@@ -194,6 +199,7 @@ p{margin:0 0 1em}
 .dok p,.dok li{color:#2A2D31}
 .dok ol,.dok ul{padding-left:1.3em}
 .dok li{margin:.4em 0}
+.dok li ul{margin:.3em 0 .2em;list-style:disc}
 .ramka{background:#EDF1F6;border-left:4px solid var(--granat);padding:14px 18px;margin:0 0 24px;font-size:15.5px}
 /* stopka */
 .stopka{background:var(--tlo2);color:#3A3E44;font-size:15px}
@@ -492,8 +498,8 @@ p{margin:0 0 1em}
 .pg-t small{font-size:12px;font-weight:600;color:var(--szary)}
 .pg-t b{font-family:Montserrat,Mont-fb,Arial,sans-serif;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
 @media (max-width:1200px) and (min-width:761px){.pogoda{padding:0 12px 0 8px}.pg-t small{display:none}}
-@media (max-width:760px){.pogoda{height:46px;padding:0 10px 0 6px;gap:4px;background:none}.pg-ik,.pg-ik svg{width:26px;height:26px}.pg-t small{display:none}.pg-t b{font-size:16px}}
-@media (max-width:370px){.pogoda{padding:0 4px 0 0}}
+@media (max-width:760px){.pogoda{height:40px;padding:0 10px 0 5px;gap:3px;background:#E4E7EB;border:1px solid #C4C9D0;box-shadow:0 1px 3px rgba(17,18,20,.14)}.pg-ik,.pg-ik svg{width:26px;height:26px}.pg-t small{display:none}.pg-t b{font-size:16px}}
+@media (max-width:370px){.pogoda{padding:0 7px 0 2px}.pg-ik,.pg-ik svg{width:22px;height:22px}.pg-t b{font-size:15px}}
 
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TaxiService", "@id": "https://taxilondyn.com/#firma", "name": "Taxi Londyn", "description": "Polska taksówka w Londynie: transfery na lotniska Heathrow, Gatwick, London City, Stansted, Luton i Southend, zwiedzanie Londynu, przejazdy na uroczystości.", "url": "https://taxilondyn.com/", "telephone": "+44 7866 366 366", "email": "info@taxilondyn.com", "areaServed": {"@type": "City", "name": "London"}, "availableLanguage": ["pl", "en"], "provider": {"@type": "Organization", "name": "Taxi Londyn", "url": "https://taxilondyn.com/", "foundingDate": "2009"}}</script>
@@ -576,6 +582,8 @@ p{margin:0 0 1em}
     </div>
     <label class="pole"><span>Uwagi (np. liczba walizek, fotelik dla dziecka, wiek dziecka)</span><textarea name="uwagi"></textarea></label>
     <label class="zgoda"><input type="checkbox" name="zgoda"><span>Zgadzam się na przetwarzanie moich danych w celu obsługi rezerwacji. Szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>.</span></label>
+    <p class="hp" aria-hidden="true"><label>Strona www<input name="strona_www" tabindex="-1" autocomplete="off"></label></p>
+    <input type="hidden" name="typ" value="rezerwacja">
     <button class="btn" type="submit">Wyślij rezerwację</button>
     <p class="info-form" role="status"></p>
    </form>
@@ -607,7 +615,7 @@ p{margin:0 0 1em}
    <div><h3>Lotniska, na które jeździmy</h3><ul class="lot-lista"><li><a href="heathrow.html"><b>Heathrow</b><span>LHR</span></a></li><li><a href="gatwick.html"><b>Gatwick</b><span>LGW</span></a></li><li><a href="london-city.html"><b>London City</b><span>LCY</span></a></li><li><a href="stansted.html"><b>Stansted</b><span>STN</span></a></li><li><a href="luton.html"><b>Luton</b><span>LTN</span></a></li><li><a href="southend.html"><b>Southend</b><span>SEN</span></a></li></ul></div>
    <ul class="ptaszki">
     <li>Miejsce spotkania ustalamy przy rezerwacji: informacja w hali przylotów albo pick-up point</li>
-    <li>Do 60 minut po wylądowaniu kierowca czeka bez opłaty za oczekiwanie</li>
+    <li>Do 60 minut od wylądowania kierowca czeka bezpłatnie</li>
     <li>Lot się opóźnia? Daj znać biuru, dopasujemy odbiór</li>
     <li>Rezerwację potwierdzamy e-mailem, SMS-em, na WhatsApp lub telefonicznie</li>
    </ul>
@@ -626,13 +634,14 @@ p{margin:0 0 1em}
   <div class="tabela">
    <h3>Oczekiwanie na pasażera</h3>
    <ul>
-    <li><span>Pod adresem<small>od umówionej godziny, w cenie</small></span><b>15 min</b></li>
-    <li><span>Każde kolejne 15 minut<small>przy odbiorze spod adresu</small></span><b>£5</b></li>
-    <li><span>Na lotnisku<small>po wylądowaniu, bez opłaty za oczekiwanie</small></span><b>60 min</b></li>
-    <li><span>Dłuższe oczekiwanie na lotnisku<small>saloon / estate, za rozpoczętą godzinę</small></span><b>£10</b></li>
-    <li><span>Dłuższe oczekiwanie na lotnisku<small>MPV, za rozpoczętą godzinę</small></span><b>£20</b></li>
+    <li><span>Pod adresem<small>od umówionej godziny, bez opłaty</small></span><b>5 min</b></li>
+    <li><span>Każde rozpoczęte 15 minut<small>pod adresem, saloon / estate</small></span><b>£5</b></li>
+    <li><span>Każde rozpoczęte 15 minut<small>pod adresem, van (MPV)</small></span><b>£10</b></li>
+    <li><span>Na lotnisku<small>od faktycznego wylądowania, bez opłaty</small></span><b>60 min</b></li>
+    <li><span>Parking po bezpłatnym czasie<small>saloon / estate, za rozpoczęte 10 minut</small></span><b>£5</b></li>
+    <li><span>Parking po bezpłatnym czasie<small>MPV, za rozpoczęte 10 minut</small></span><b>£10</b></li>
    </ul>
-   <p>Opłatę parkingową powyżej 10 minut pokrywa pasażer. Szczegóły w <a href="regulamin.html">regulaminie</a>.</p>
+   <p>Koszty parkingu lotniskowego po bezpłatnym czasie oczekiwania pokrywa pasażer. Szczegóły w <a href="regulamin.html">regulaminie</a>.</p>
   </div>
  </div>
 </section>
@@ -692,10 +701,11 @@ p{margin:0 0 1em}
    <details><summary>Na jakie lotniska jeździcie?</summary><p>Na wszystkie sześć lotnisk Londynu: <a href="heathrow.html">Heathrow</a>, <a href="gatwick.html">Gatwick</a>, <a href="london-city.html">London City</a>, <a href="stansted.html">Stansted</a>, <a href="luton.html">Luton</a> i <a href="southend.html">Southend</a>.</p></details>
    <details><summary>Dzwonię z Polski. Jak się z Wami skontaktować?</summary><p>Najprościej przez <a href="https://wa.me/447866366366" rel="noopener">WhatsApp</a> na numer +44 7866 366 366: wiadomość albo połączenie w aplikacji, bez kosztów rozmowy za granicę.</p></details>
    <details><summary>Gdzie czeka kierowca na lotnisku?</summary><p>Przy stanowisku informacji w hali przylotów albo w pick-up point, zgodnie z ustaleniem przy rezerwacji.</p></details>
-   <details><summary>Co jeśli mój samolot się spóźni?</summary><p>Podaj przy rezerwacji numer lotu i daj znać biuru o opóźnieniu. Kierowca czeka do 60 minut po wylądowaniu bez opłaty za oczekiwanie.</p></details>
+   <details><summary>Co jeśli mój samolot się spóźni?</summary><p>Podaj przy rezerwacji numer lotu i od razu daj znać biuru o opóźnieniu lub zmianie rejsu. Kierowca czeka bezpłatnie do 60 minut od faktycznego wylądowania.</p></details>
    <details><summary>Jak zarezerwować przejazd?</summary><p>Telefonicznie, na WhatsApp, SMS-em, e-mailem albo przez <a href="rezerwacja.html">formularz</a>. Rezerwacja jest przyjęta po naszym potwierdzeniu.</p></details>
    <details><summary>Ile osób zmieści się w aucie?</summary><p>Tyle, na ile pozwala licencja danego auta. Podaj liczbę osób i walizek, a dobierzemy auto osobowe, kombi albo minivana.</p></details>
-   <details><summary>Jak zrezygnować z przejazdu?</summary><p>Zadzwoń do biura pod numer <a href="tel:+447866366366">+44 7866 366 366</a>. Zasady zwrotu przy płatności kartą opisuje <a href="regulamin.html">regulamin</a>.</p></details>
+   <details><summary>Jak zrezygnować z przejazdu?</summary><p>Zadzwoń albo wyślij SMS do biura pod numer <a href="tel:+447866366366">+44 7866 366 366</a>. Zasady zwrotu przy rezerwacjach opłaconych z góry (przelew lub PayPal) opisuje <a href="regulamin.html">regulamin</a>.</p></details>
+   <details><summary>Czy mogę przewieźć dziecko w foteliku albo zwierzę?</summary><p>Tak, zgłoś to przy rezerwacji. Wpisz w uwagach liczbę i wiek dzieci oraz informację o zwierzęciu, a przygotujemy odpowiednie auto.</p></details>
   </div>
  </div>
 </section>

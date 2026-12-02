@@ -179,6 +179,11 @@ p{margin:0 0 1em}
 .zgoda input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--czern)}
 .zgoda a{color:var(--czern)}
 .info-form{margin:14px 0 0;font-size:14.5px;color:var(--czern);min-height:1.4em}
+.info-form.blad{color:#B3261E;font-weight:600}
+.info-form.ok{padding:14px 16px;background:var(--granat-j);border-left:5px solid var(--granat);border-radius:4px;font-size:15.5px;font-weight:600}
+.pole [aria-invalid=true],.zgoda input[aria-invalid=true]{border-color:#B3261E;outline:2px solid #B3261E;outline-offset:1px}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form button[disabled]{opacity:.6;cursor:wait}
 .inne{margin-top:56px;padding-top:40px;border-top:1px solid var(--linia)}
 .inne h2{font-size:26px;margin-bottom:20px}
 .kody{display:flex;flex-wrap:wrap;gap:10px}
@@ -192,6 +197,7 @@ p{margin:0 0 1em}
 .dok p,.dok li{color:#2A2D31}
 .dok ol,.dok ul{padding-left:1.3em}
 .dok li{margin:.4em 0}
+.dok li ul{margin:.3em 0 .2em;list-style:disc}
 .ramka{background:#EDF1F6;border-left:4px solid var(--granat);padding:14px 18px;margin:0 0 24px;font-size:15.5px}
 /* stopka */
 .stopka{background:var(--tlo2);color:#3A3E44;font-size:15px}
@@ -490,8 +496,8 @@ p{margin:0 0 1em}
 .pg-t small{font-size:12px;font-weight:600;color:var(--szary)}
 .pg-t b{font-family:Montserrat,Mont-fb,Arial,sans-serif;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
 @media (max-width:1200px) and (min-width:761px){.pogoda{padding:0 12px 0 8px}.pg-t small{display:none}}
-@media (max-width:760px){.pogoda{height:46px;padding:0 10px 0 6px;gap:4px;background:none}.pg-ik,.pg-ik svg{width:26px;height:26px}.pg-t small{display:none}.pg-t b{font-size:16px}}
-@media (max-width:370px){.pogoda{padding:0 4px 0 0}}
+@media (max-width:760px){.pogoda{height:40px;padding:0 10px 0 5px;gap:3px;background:#E4E7EB;border:1px solid #C4C9D0;box-shadow:0 1px 3px rgba(17,18,20,.14)}.pg-ik,.pg-ik svg{width:26px;height:26px}.pg-t small{display:none}.pg-t b{font-size:16px}}
+@media (max-width:370px){.pogoda{padding:0 7px 0 2px}.pg-ik,.pg-ik svg{width:22px;height:22px}.pg-t b{font-size:15px}}
 
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TaxiService", "@id": "https://taxilondyn.com/#firma", "name": "Taxi Londyn", "description": "Polska taksówka w Londynie: transfery na lotniska Heathrow, Gatwick, London City, Stansted, Luton i Southend, zwiedzanie Londynu, przejazdy na uroczystości.", "url": "https://taxilondyn.com/", "telephone": "+44 7866 366 366", "email": "info@taxilondyn.com", "areaServed": {"@type": "City", "name": "London"}, "availableLanguage": ["pl", "en"], "provider": {"@type": "Organization", "name": "Taxi Londyn", "url": "https://taxilondyn.com/", "foundingDate": "2009"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://taxilondyn.com/"}, {"@type": "ListItem", "position": 2, "name": "Lotniska", "item": "https://taxilondyn.com/lotniska.html"}, {"@type": "ListItem", "position": 3, "name": "Heathrow", "item": "https://taxilondyn.com/heathrow.html"}]}]</script>
@@ -530,7 +536,7 @@ p{margin:0 0 1em}
    <p>Podaj przy rezerwacji numer lotu, a kierowca będzie na Ciebie czekał, nawet jeśli samolot wyląduje wcześniej albo później.</p>
    <ul class="lista">
     <li><b>Miejsce spotkania ustalamy przy rezerwacji:</b> stanowisko informacji w hali przylotów albo pick-up point.</li>
-    <li><b>Do 60 minut po wylądowaniu</b> kierowca czeka bez opłaty za oczekiwanie (parking według <a href="regulamin.html">regulaminu</a>).</li>
+    <li><b>Do 60 minut od wylądowania</b> kierowca czeka bezpłatnie (dłuższy postój według stawek parkingowych z <a href="regulamin.html">regulaminu</a>).</li>
     <li><b>Lot się opóźnia albo zmienił się termin?</b> Daj znać biuru, a dopasujemy odbiór.</li>
     <li><b>Rezerwację potwierdzamy</b> e-mailem, SMS-em, na WhatsApp lub telefonicznie.</li>
    </ul>
@@ -572,6 +578,8 @@ p{margin:0 0 1em}
     </div>
     <label class="pole"><span>Uwagi (np. liczba walizek, fotelik dla dziecka, wiek dziecka)</span><textarea name="uwagi"></textarea></label>
     <label class="zgoda"><input type="checkbox" name="zgoda"><span>Zgadzam się na przetwarzanie moich danych w celu obsługi rezerwacji. Szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>.</span></label>
+    <p class="hp" aria-hidden="true"><label>Strona www<input name="strona_www" tabindex="-1" autocomplete="off"></label></p>
+    <input type="hidden" name="typ" value="rezerwacja">
     <button class="btn" type="submit">Wyślij rezerwację</button>
     <p class="info-form" role="status"></p>
    </form>

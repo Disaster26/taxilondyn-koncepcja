@@ -24,7 +24,35 @@ $$('[data-kar]').forEach(function(k){
  function stop(e){if(!ciag)return;ciag=false;tor.classList.remove('ciag');var w=tor.clientWidth,dx=e.clientX-x0,n=Math.round(s0/w)+(dx<-40?1:dx>40?-1:0);idz(Math.max(0,Math.min(fig.length-1,n)))}
  tor.addEventListener('pointerup',stop);tor.addEventListener('pointercancel',stop);
 });
-$$('[data-form]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();$('.info-form',f).textContent='To podgląd strony. Po wdrożeniu formularz wyśle wiadomość na adres e-mail Taxi Londyn.'})});
+// formularze: sprawdzenie pól, wysyłka na adres z atrybutu data-formularz (WordPress); w podglądzie bez wysyłki
+$$('[data-form]').forEach(function(f){
+ var t0=Date.now(),info=$('.info-form',f),btn=$('button[type=submit]',f),EP=document.body.getAttribute('data-formularz');
+ function pole(n){return f.elements[n]}
+ function wart(n){var p=pole(n);return p?String(p.value||'').trim():''}
+ function komunikat(t,kl){info.textContent=t;info.className='info-form'+(kl?' '+kl:'')}
+ $$('input,textarea,select',f).forEach(function(el){el.addEventListener('input',function(){el.removeAttribute('aria-invalid')});el.addEventListener('change',function(){el.removeAttribute('aria-invalid')})});
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var typ=wart('typ')||'kontakt',zle=[],bl=[];
+  function wymagaj(n,opis){var p=pole(n);if(p&&!wart(n)){zle.push(p);bl.push(opis)}}
+  if(typ==='rezerwacja'){wymagaj('skad','skąd');wymagaj('dokad','dokąd');wymagaj('data','data')}else{wymagaj('wiadomosc','wiadomość')}
+  var mail=wart('email'),tel=wart('telefon');
+  if(!mail&&!tel){zle.push(pole('telefon'));bl.push('telefon lub e-mail')}
+  else if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){zle.push(pole('email'));bl.push('poprawny e-mail')}
+  if(tel&&tel.replace(/\D/g,'').length<7){zle.push(pole('telefon'));bl.push('poprawny numer telefonu')}
+  var zg=pole('zgoda');if(zg&&!zg.checked){zle.push(zg);bl.push('zgoda na przetwarzanie danych')}
+  $$('[aria-invalid]',f).forEach(function(el){el.removeAttribute('aria-invalid')});
+  if(zle.length){zle.forEach(function(el){if(el)el.setAttribute('aria-invalid','true')});if(zle[0])zle[0].focus();komunikat('Uzupełnij: '+bl.join(', ')+'.','blad');return}
+  if(!EP){komunikat('To podgląd strony. Po wdrożeniu formularz wyśle wiadomość na adres e-mail Taxi Londyn.');return}
+  var fd=new FormData(f);fd.append('czas',String(Date.now()-t0));fd.append('strona',location.pathname);
+  btn.disabled=true;komunikat('Wysyłanie...');
+  fetch(EP,{method:'POST',body:fd,credentials:'same-origin'}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok&&j.ok,j:j}})}).then(function(w){
+   btn.disabled=false;
+   if(w.ok){f.reset();komunikat(w.j.komunikat||'Dziękujemy, wiadomość dotarła. Odpowiemy najszybciej, jak to możliwe.','ok');info.setAttribute('tabindex','-1');info.focus()}
+   else komunikat((w.j&&w.j.komunikat)||'Nie udało się wysłać. Zadzwoń albo napisz na WhatsApp: +44 7866 366 366.','blad');
+  }).catch(function(){btn.disabled=false;komunikat('Nie udało się wysłać. Zadzwoń albo napisz na WhatsApp: +44 7866 366 366.','blad')});
+ });
+});
 
 // pogoda w Londynie: pobierana po załadowaniu strony, zapamiętana na 20 minut, bez cookies
 (function(){
