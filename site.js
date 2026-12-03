@@ -24,6 +24,22 @@ $$('[data-kar]').forEach(function(k){
  function stop(e){if(!ciag)return;ciag=false;tor.classList.remove('ciag');var w=tor.clientWidth,dx=e.clientX-x0,n=Math.round(s0/w)+(dx<-40?1:dx>40?-1:0);idz(Math.max(0,Math.min(fig.length-1,n)))}
  tor.addEventListener('pointerup',stop);tor.addEventListener('pointercancel',stop);
 });
+// auta: wjazd zdjęcia przy przewinięciu, kliknięcie powtarza wyjazd i wjazd
+(function(){
+ var ka=$$('.karta .kar');if(!ka.length||!('IntersectionObserver' in window))return;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ ka.forEach(function(k,n){k.classList.add('wjazd');k.style.setProperty('--opozn',(n%3)*0.2+'s')});
+ var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('jedzie');io.unobserve(e.target)}})},{threshold:.4});
+ ka.forEach(function(k){io.observe(k)});
+ ka.forEach(function(k){
+  var tor=$('.kar-tor',k),s0=0;
+  tor.addEventListener('pointerdown',function(){s0=tor.scrollLeft});
+  tor.addEventListener('click',function(){
+   if(Math.abs(tor.scrollLeft-s0)>5||tor.scrollLeft>5)return;
+   k.classList.toggle('jedzie',false);k.classList.toggle('znowu',false);void k.offsetWidth;k.style.setProperty('--opozn','0s');k.classList.add('znowu');
+  });
+ });
+})();
 // formularze: sprawdzenie pól, wysyłka na adres z atrybutu data-formularz (WordPress); w podglądzie bez wysyłki
 $$('[data-form]').forEach(function(f){
  var t0=Date.now(),info=$('.info-form',f),btn=$('button[type=submit]',f),EP=document.body.getAttribute('data-formularz');

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Usługi i auta: transfery, zwiedzanie Londynu, minivany - Taxi Londyn</title>
-<meta name="description" content="Polskie taxi w Londynie: transfery lotniskowe, zwiedzanie Londynu, przejazdy na wesela i uroczystości, pomoc na lotnisku. Auta osobowe, kombi i minivany.">
+<meta name="description" content="Polskie taxi w Londynie: transfery lotniskowe, zwiedzanie Londynu, przejazdy na wesela i uroczystości, asysta na lotnisku. Auta osobowe, kombi i minivany.">
 <meta name="robots" content="noindex, nofollow" data-podglad>
 <link rel="canonical" href="https://taxilondyn.com/uslugi.html">
 <meta name="theme-color" content="#FFB000">
 <meta property="og:title" content="Usługi i auta: transfery, zwiedzanie Londynu, minivany - Taxi Londyn">
-<meta property="og:description" content="Polskie taxi w Londynie: transfery lotniskowe, zwiedzanie Londynu, przejazdy na wesela i uroczystości, pomoc na lotnisku. Auta osobowe, kombi i minivany.">
+<meta property="og:description" content="Polskie taxi w Londynie: transfery lotniskowe, zwiedzanie Londynu, przejazdy na wesela i uroczystości, asysta na lotnisku. Auta osobowe, kombi i minivany.">
 <meta property="og:locale" content="pl_PL">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFB000'/%3E%3Cpath d='M7 12q1-5 6-5h6q5 0 6 5l1 3v9H6v-9z' fill='%23111214'/%3E%3Cpath d='M10 9h12l2 5H8z' fill='%23FFB000'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/montserrat-rdzen.woff2" as="font" type="font/woff2" crossorigin>
@@ -499,6 +499,19 @@ p{margin:0 0 1em}
 @media (max-width:760px){.pogoda{height:40px;padding:0 10px 0 5px;gap:3px;background:#E4E7EB;border:1px solid #C4C9D0;box-shadow:0 1px 3px rgba(17,18,20,.14)}.pg-ik,.pg-ik svg{width:26px;height:26px}.pg-t small{display:none}.pg-t b{font-size:16px}}
 @media (max-width:370px){.pogoda{padding:0 7px 0 2px}.pg-ik,.pg-ik svg{width:22px;height:22px}.pg-t b{font-size:15px}}
 
+/* auta: wjazd zdjęcia */
+.wjazd .kar-tor figure:first-child img{transform:translateX(-115%)}
+.wjazd.jedzie .kar-tor figure:first-child img{animation:wjazd 1.2s cubic-bezier(.22,.8,.3,1) var(--opozn,0s) both}
+.wjazd.znowu .kar-tor figure:first-child img{animation:znowu 1.5s ease-in-out both}
+.wjazd .kar-tor{cursor:pointer}
+.wjazd{background:#191C22}
+@keyframes wjazd{0%{transform:translateX(-115%)}80%{transform:translateX(2.5%)}100%{transform:none}}
+@keyframes znowu{0%{transform:none}42%{transform:translateX(115%)}43%{transform:translateX(-115%)}88%{transform:translateX(2%)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.wjazd .kar-tor figure:first-child img{transform:none;animation:none}}
+.uslugi-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+@media (max-width:1060px){.uslugi-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 32px}}
+@media (max-width:760px){.uslugi-4{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TaxiService", "@id": "https://taxilondyn.com/#firma", "name": "Taxi Londyn", "description": "Polska taksówka w Londynie: transfery na lotniska Heathrow, Gatwick, London City, Stansted, Luton i Southend, zwiedzanie Londynu, przejazdy na uroczystości.", "url": "https://taxilondyn.com/", "telephone": "+44 7866 366 366", "email": "info@taxilondyn.com", "areaServed": {"@type": "City", "name": "London"}, "availableLanguage": ["pl", "en"], "provider": {"@type": "Organization", "name": "Taxi Londyn", "url": "https://taxilondyn.com/", "foundingDate": "2009"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://taxilondyn.com/"}, {"@type": "ListItem", "position": 2, "name": "Usługi i auta", "item": "https://taxilondyn.com/uslugi.html"}]}]</script>
 </head>
@@ -527,18 +540,15 @@ p{margin:0 0 1em}
  </div>
 </header>
 <main id="tresc">
-<section class="glowa"><div class="wrap glowa-in"><div><p class="okruchy"><a href="index.html">Strona główna</a> / Usługi i auta</p><h1>Usługi i samochody Taxi Londyn</h1><p class="lead">Transfery lotniskowe, zwiedzanie Londynu, przejazdy na uroczystości i pomoc dla osób przylatujących z Polski. Auto dobieramy do liczby pasażerów i bagażu.</p><div class="akcje"><a class="pill pill-tel" href="tel:+447866366366"><span class="kolo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.2 2.5h2.6l1.3 4-1.9 1.4a10 10 0 0 0 4.9 4.9l1.4-1.9 4 1.3v2.6c0 1-.8 1.7-1.7 1.7A14.2 14.2 0 0 1 3.5 4.2c0-1 .7-1.7 1.7-1.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span class="pill-t"><small>Zadzwoń teraz</small><b>+44 7866 366 366</b></span></a><a class="pill pill-wa" href="https://wa.me/447866366366" rel="noopener"><span class="kolo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6a7.4 7.4 0 0 0-6.4 11.1L2.6 17.4l3.8-1a7.4 7.4 0 1 0 3.6-13.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.4 7.2c.2-.5.5-.5.8-.5l.6.1 1 1.6-.6.9a5 5 0 0 0 1.7 1.7l.9-.6 1.6 1v.6c0 .4-.5.9-1 1-1.6.3-5.7-2.7-5-5.8z" fill="currentColor"/></svg></span><span class="pill-t"><small>Napisz lub zadzwoń, także z Polski</small><b>WhatsApp</b></span></a></div></div><figure class="glowa-foto"><img src="img/kabina-800.webp" srcset="img/kabina-480.webp 480w, img/kabina-800.webp 800w, img/kabina-1100.webp 1100w" sizes="(max-width:1060px) 92vw, 440px" width="800" height="600" alt="Wnętrze minivana z fotelami dla pasażerów" fetchpriority="high" decoding="async"></figure></div></section>
+<section class="glowa"><div class="wrap glowa-in"><div><p class="okruchy"><a href="index.html">Strona główna</a> / Usługi i auta</p><h1>Usługi i samochody Taxi Londyn</h1><p class="lead">Transfery lotniskowe, zwiedzanie Londynu, przejazdy na uroczystości oraz asysta na lotnisku dla osób przylatujących z Polski. Auto dobieramy do liczby pasażerów i bagażu.</p><div class="akcje"><a class="pill pill-tel" href="tel:+447866366366"><span class="kolo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.2 2.5h2.6l1.3 4-1.9 1.4a10 10 0 0 0 4.9 4.9l1.4-1.9 4 1.3v2.6c0 1-.8 1.7-1.7 1.7A14.2 14.2 0 0 1 3.5 4.2c0-1 .7-1.7 1.7-1.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span class="pill-t"><small>Zadzwoń teraz</small><b>+44 7866 366 366</b></span></a><a class="pill pill-wa" href="https://wa.me/447866366366" rel="noopener"><span class="kolo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6a7.4 7.4 0 0 0-6.4 11.1L2.6 17.4l3.8-1a7.4 7.4 0 1 0 3.6-13.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.4 7.2c.2-.5.5-.5.8-.5l.6.1 1 1.6-.6.9a5 5 0 0 0 1.7 1.7l.9-.6 1.6 1v.6c0 .4-.5.9-1 1-1.6.3-5.7-2.7-5-5.8z" fill="currentColor"/></svg></span><span class="pill-t"><small>Napisz lub zadzwoń, także z Polski</small><b>WhatsApp</b></span></a></div></div><figure class="glowa-foto"><img src="img/kabina-800.webp" srcset="img/kabina-480.webp 480w, img/kabina-800.webp 800w, img/kabina-1100.webp 1100w" sizes="(max-width:1060px) 92vw, 440px" width="800" height="600" alt="Wnętrze minivana z fotelami dla pasażerów" fetchpriority="high" decoding="async"></figure></div></section>
 <section class="sek">
  <div class="wrap">
   <h2>Czym się zajmujemy</h2>
   <p class="wstep">Głównym zadaniem jest przewóz pasażerów między Londynem a sześcioma lotniskami. Oprócz tego:</p>
-  <ul class="uslugi"><li><h3>Transfery lotniskowe</h3><p>Z domu lub hotelu na lotnisko i z hali przylotów pod same drzwi. <a href="lotniska.html">Sześć lotnisk</a>.</p></li>
+  <ul class="uslugi uslugi-4"><li><h3>Transfery lotniskowe</h3><p>Z domu lub hotelu na lotnisko i z hali przylotów pod same drzwi. <a href="lotniska.html">Sześć lotnisk</a>.</p></li>
    <li><h3>Zwiedzanie Londynu</h3><p>Przejazd po miejscach, które chcesz zobaczyć, w Twoim tempie i z kierowcą mówiącym po polsku.</p></li>
-   <li><h3>Imprezy okolicznościowe</h3><p>Dowóz gości na wesele, chrzciny czy urodziny i bezpieczny powrót.</p></li></ul>
-  <ul class="uslugi" style="margin-top:40px">
-   <li><h3>Pomoc na lotnisku</h3><p>Dla osób przylatujących z Polski i słabiej znających Londyn: spotkanie w hali przylotów i dowóz pod adres.</p></li>
-   <li><h3>Przejazdy po mieście</h3><p>Z domu, hotelu albo biura w dowolne miejsce w Londynie i okolicach, z ceną ustaloną przed kursem.</p></li>
-   <li><h3>Rezerwacja po polsku</h3><p>Telefon, WhatsApp, SMS, e-mail albo formularz. Rezerwację potwierdzamy przed kursem.</p></li>
+   <li><h3>Imprezy okolicznościowe</h3><p>Dowóz gości na wesele, chrzciny czy urodziny i bezpieczny powrót.</p></li>
+   <li><h3>Asysta na lotnisku i rezerwacje po polsku</h3><p>Dla osób przylatujących z Polski, które słabo znają Londyn – spotkanie w hali przylotów i dowóz pod adres.</p></li>
   </ul>
  </div>
 </section>
@@ -592,7 +602,7 @@ p{margin:0 0 1em}
  <div class="jasna-foto"><img src="img/tower-1200.webp" srcset="img/tower-800.webp 800w, img/tower-1200.webp 1200w, img/tower-1600.webp 1600w" sizes="100vw" width="1200" height="546" alt="Tower Bridge nocą" loading="lazy" decoding="async"></div>
  <div class="wrap">
   <h2>Zwiedzanie Londynu z polskim kierowcą</h2>
-  <p class="wstep">Ustalasz trasę i miejsca, które chcesz zobaczyć, a my zawieziemy Cię od jednego do drugiego, bez szukania parkingów i przesiadek w metrze.</p>
+  <p class="wstep">Ustalasz trasę i miejsca, które chcesz zobaczyć, a my zajmiemy się resztą. Zawieziemy Cię wygodnie od punktu do punktu, bez szukania parkingów i bez przesiadek w metrze. Oferujemy też gotowy plan szybkiego zwiedzania Londynu, 4 godziny w wygodnym, dużym samochodzie.</p>
  </div>
 </section>
 <section class="haslo"><div class="wrap"><div class="haslo-in"><p>Zadzwoń i jedziemy!<span>Rezerwacje przyjmujemy telefonicznie, na WhatsApp, SMS-em, e-mailem i przez formularz. Rozmawiamy po polsku.</span></p></div></div></section>
